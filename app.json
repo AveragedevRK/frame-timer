@@ -1,0 +1,100 @@
+{
+  "expo": {
+    "name": "FrameTime",
+    "slug": "frame-time",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "photosessions",
+    "userInterfaceStyle": "dark",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#050505"
+    },
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.frametime.app",
+      "entitlements": {
+        "com.apple.security.application-groups": [
+          "group.com.frametime.app"
+        ]
+      },
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "FrameTime needs access to your photos to build photo sessions.",
+        "NSCameraUsageDescription": "FrameTime can use your camera to add photos to sessions."
+      }
+    },
+    "android": {
+      "package": "com.frametime.app",
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow FrameTime to access your photos for sessions."
+        }
+      ],
+      "@bacons/apple-targets",
+      "expo-asset",
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "build": {
+          "experimental": {
+            "ios": {
+              "appExtensions": [
+                {
+                  "targetName": "FrameTimeWidget",
+                  "bundleIdentifier": "com.frametime.app.FrameTimeWidget",
+                  "entitlements": {
+                    "com.apple.security.application-groups": [
+                      "group.com.frametime.app"
+                    ]
+                  }
+                },
+                {
+                  "bundleIdentifier": "com.frametime.app.widget",
+                  "targetName": "FrameTimeWidget",
+                  "entitlements": {
+                    "com.apple.security.application-groups": [
+                      "group.com.frametime.app"
+                    ]
+                  }
+                },
+                {
+                  "targetName": "FrameTimeWidget",
+                  "bundleIdentifier": "com.frametime.app.FrameTimeWidget",
+                  "entitlements": {
+                    "com.apple.security.application-groups": [
+                      "group.com.frametime.app"
+                    ]
+                  }
+                },
+                {
+                  "bundleIdentifier": "com.frametime.app.widget",
+                  "targetName": "FrameTimeWidget",
+                  "entitlements": {
+                    "com.apple.security.application-groups": [
+                      "group.com.frametime.app"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "projectId": "8a98abdc-0863-4ce2-99b2-f9f04aa33903"
+      },
+      "router": {}
+    }
+  }
+}
